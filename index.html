@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Hayot Reytingi</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="box1">
+  <div class="box2" id="preloader">
+    <div class="box3"></div>
+    <div class="box4">HAYOT REYTINGI</div>
+    <div class="box5"><span id="loadBar"></span></div>
+  </div>
+
+  <div class="box6" id="loginGate">
+    <form class="box7" id="loginForm">
+      <h2 class="box8">Kirish</h2>
+      <div class="box9">
+        <input class="box10" id="loginUser" type="text" placeholder=" " required>
+        <label class="box11" for="loginUser">Foydalanuvchi nomi</label>
+      </div>
+      <div class="box9">
+        <input class="box10" id="loginPass" type="password" placeholder=" " required>
+        <label class="box11" for="loginPass">Parol</label>
+      </div>
+      <button class="box12" id="loginBtn" type="submit">Kirish</button>
+      <div class="box13" id="loginError"></div>
+    </form>
+  </div>
+
+  <div class="box14" id="penaltyGate">
+    <div class="box15">
+      <div class="box16"><i class="fa-solid fa-lock"></i></div>
+      <h2 class="box17">Jarimani Tug'irlang</h2>
+      <p class="box18">Hisobingiz minusga kirdi. Minus yopilmaguncha boshqa joyga o'tish bloklandi.</p>
+      <div class="box19">
+        <span>Joriy minus ball</span>
+        <strong id="penaltyScore">-1</strong>
+      </div>
+      <form id="penaltyForm">
+        <label class="box20" for="penaltyInput">Raqam kiriting</label>
+        <input class="box21" id="penaltyInput" type="number" min="1" step="1" required>
+        <div class="box22" id="penaltyInfo">Yechiladigan jarima: 0 ball</div>
+        <button class="box23" id="penaltyBtn" type="submit">Jarimani yechish</button>
+      </form>
+    </div>
+  </div>
+
+  <main class="box24" id="ratingView">
+    <header class="box25">
+      <div>
+        <div class="box26" id="dateLabel">Bugun</div>
+        <h1 class="box27">Hayot Reytingi</h1>
+      </div>
+      <div class="box28">
+        <button class="box29" id="openManageBtn" type="button"><i class="fa-solid fa-sliders"></i> Tahrirlash</button>
+        <button class="box30" id="exportJsonBtn" type="button"><i class="fa-solid fa-file-export"></i> JSON</button>
+      </div>
+    </header>
+
+    <section class="box31">
+      <div class="box32">
+        <div>
+          <span class="box33">Joriy ball</span>
+          <div class="box34" id="scoreVal">0</div>
+        </div>
+        <div class="box35">
+          <span class="box36" id="rankVal">Boshlang'ich</span>
+          <div class="box37" id="pctVal">0%</div>
+        </div>
+      </div>
+      <div class="box38"><div class="box39" id="pctBar"></div></div>
+      <div class="box40">
+        <div class="box41"><span>Bajarildi</span><strong id="doneVal">0/0</strong></div>
+        <div class="box41"><span>Jarima (-10/ta)</span><strong class="box42" id="penVal">0</strong></div>
+        <div class="box41"><span>Holat</span><strong id="stateVal">Barqaror</strong></div>
+      </div>
+      <div class="box43">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span>Zaif nuqta: <strong id="weakVal">Hozircha yo'q</strong></span>
+      </div>
+    </section>
+
+    <div class="box44">
+      <button class="box45 active" data-tab="tabTasks" type="button">Bugungi vazifalar</button>
+      <button class="box45" data-tab="tabCal" type="button">30 kunlik kalendar</button>
+    </div>
+
+    <section class="box46 active" id="tabTasks">
+      <div class="box47">
+        <button class="box48 active" data-filter="all" type="button">Hammasi</button>
+        <button class="box48" data-filter="pending" type="button">Qolganlari</button>
+        <button class="box48" data-filter="done" type="button">Bajarilgan</button>
+      </div>
+      <div class="box49">
+        <span id="todayLabel">Sana</span>
+        <button class="box50" id="penAllBtn" type="button">Qolganiga -10 jarima</button>
+      </div>
+      <div class="box51" id="ratingTaskList"></div>
+      <button class="box52" id="sendBtn" type="button"><i class="fa-brands fa-telegram"></i> Jo'natish</button>
+      <div class="box53" id="sendLog"></div>
+    </section>
+
+    <section class="box46" id="tabCal">
+      <div class="box49">
+        <span>Oxirgi 30 kun (qulflangan)</span>
+        <span id="calLockLabel">---</span>
+      </div>
+      <div class="box54" id="calGrid"></div>
+      <div class="box55">
+        <div class="box56">
+          <h3 id="auditTitle">Kunni tanlang</h3>
+          <span class="box57" id="auditScore">0 ball</span>
+        </div>
+        <div class="box58">
+          <div class="box59"><i class="fa-solid fa-check"></i> Qilgan vazifalaring</div>
+          <ul class="box60" id="auditDone"></ul>
+        </div>
+        <div class="box58">
+          <div class="box61"><i class="fa-solid fa-xmark"></i> Qilmay qolganlaring va sababi</div>
+          <ul class="box60" id="auditMiss"></ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="box62">
+      <button class="box63" id="goSiteBtn" type="button">
+        <div class="box64">
+          <span class="box65">TASK.AKH</span>
+          <strong class="box66">Saytga o'tish</strong>
+          <small class="box67">Shu yerning o'zida vazifalar sayti ochiladi</small>
+        </div>
+        <span class="box68"><i class="fa-solid fa-arrow-right"></i> Ochish</span>
+      </button>
+    </div>
+  </main>
+
+  <div class="box69" id="manageModal">
+    <div class="box70">
+      <div class="box71">
+        <h3>Vazifalarni boshqarish</h3>
+        <button class="box72" id="closeManageBtn" type="button"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="manageForm">
+        <input type="hidden" id="editRatingId">
+        <div class="box73">
+          <label for="mTitle">Vazifa nomi</label>
+          <input id="mTitle" type="text" required>
+        </div>
+        <div class="box74">
+          <div class="box73">
+            <label for="mTime">Vaqt</label>
+            <input id="mTime" type="time" value="04:00" required>
+          </div>
+          <div class="box73">
+            <label for="mReward">Ball (+)</label>
+            <select id="mReward">
+              <option value="3">+3 ball</option>
+              <option value="5">+5 ball</option>
+            </select>
+          </div>
+        </div>
+        <div class="box75">
+          <button type="submit" class="box76" id="mSaveBtn">Qo'shish</button>
+          <button type="button" class="box77" id="mCancelBtn">Bekor qilish</button>
+        </div>
+      </form>
+      <div class="box78" id="manageList"></div>
+    </div>
+  </div>
+
+  <div class="box79" id="siteView">
+    <header class="box80">
+      <div class="box81">
+        <a href="#top" class="box82">
+          <i class="fa-solid fa-layer-group"></i>
+          <span>Task.akh</span>
+        </a>
+        <nav class="box83">
+          <a href="#workspace" class="box84">Ish maydoni</a>
+          <a href="#analytics" class="box84">Statistika</a>
+          <a href="#matrix" class="box84">Matritsa</a>
+          <a href="#features" class="box84">Imkoniyatlar</a>
+          <a href="#workflow" class="box84">Jarayon</a>
+          <a href="#faq" class="box84">Savollar</a>
+        </nav>
+        <div class="box85">
+          <button class="box86" id="backRatingBtn" type="button">Reytingga qaytish</button>
+          <button class="box87" id="themeBtn" type="button" aria-label="Mavzu">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="box88">
+        <div class="box89">
+          <div>
+            <span class="box90"><i class="fa-solid fa-bolt"></i> Murakkab vazifalar tizimi</span>
+            <h1 class="box91">Chuqur ishni rejalashtiring. Aniq bajaring.</h1>
+            <p class="box92">Har bir vazifani yarating, tahrirlang, o'chiring, toifalang, ustuvorlik bering va doimiy xotira bilan bir joyda boshqaring.</p>
+            <div class="box93">
+              <a href="#workspace" class="box94">Ish maydonini ochish</a>
+              <a href="#matrix" class="box95">Ustuvorlik matritsasi</a>
+            </div>
+          </div>
+          <div class="box96">
+            <div class="box97">
+              <div class="box98"><span></span><span></span><span></span></div>
+              <div class="box99">
+                <div class="box100"><div>Vazifalar</div><strong id="heroTotal">0</strong></div>
+                <div class="box100"><div>Bajarilgan</div><strong id="heroDone">0</strong></div>
+                <div class="box100"><div>Yuqori</div><strong id="heroHigh">0</strong></div>
+              </div>
+              <div class="box101">
+                <div class="box102"><i class="box103"></i><span>API arxitekturasi auditi</span><em>Yuqori</em></div>
+                <div class="box102"><i class="box104"></i><span>Dizayn tokenlarini tekshirish</span><em>O'rta</em></div>
+                <div class="box102"><i class="box105"></i><span>Sprint qaydlarini arxivlash</span><em>Past</em></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="box106" id="workspace">
+        <div class="box107">
+          <div class="box108">
+            <h2>Vazifalar boshqaruv markazi</h2>
+            <p>To'liq boshqaruv, toifalarga ajratish, ustuvorlik belgilari, jonli qidiruv va ko'p filtrlash.</p>
+          </div>
+          <div class="box109">
+            <form class="box110" id="taskForm">
+              <input type="hidden" id="editTaskId" value="">
+              <div class="box111">
+                <label for="taskTitle">Vazifa nomi</label>
+                <input id="taskTitle" type="text" placeholder="Vazifa nomini kiriting..." required>
+              </div>
+              <div class="box111">
+                <label for="taskDesc">Izoh</label>
+                <input id="taskDesc" type="text" placeholder="Qisqa ma'lumot...">
+              </div>
+              <div class="box112">
+                <div class="box111">
+                  <label for="taskCategory">Toifa</label>
+                  <select id="taskCategory">
+                    <option value="Work">Ish</option>
+                    <option value="Study">O'qish</option>
+                    <option value="Personal">Shaxsiy</option>
+                    <option value="Project">Loyiha</option>
+                  </select>
+                </div>
+                <div class="box111">
+                  <label for="taskPriority">Ustuvorlik</label>
+                  <select id="taskPriority">
+                    <option value="High">Yuqori</option>
+                    <option value="Medium" selected>O'rta</option>
+                    <option value="Low">Past</option>
+                  </select>
+                </div>
+                <div class="box111">
+                  <label for="taskDate">Muddat</label>
+                  <input id="taskDate" type="date">
+                </div>
+              </div>
+              <div class="box113">
+                <button type="submit" class="box114" id="submitBtn">Vazifa qo'shish</button>
+                <button type="button" class="box115" id="cancelEditBtn">Bekor qilish</button>
+              </div>
+            </form>
+
+            <div class="box116">
+              <div class="box117">
+                <div class="box118">
+                  <i class="fa-solid fa-magnifying-glass"></i>
+                  <input id="searchInput" type="text" placeholder="Vazifalarni qidirish...">
+                </div>
+                <div class="box119">
+                  <select id="filterStatus">
+                    <option value="All">Barcha holatlar</option>
+                    <option value="Active">Faol</option>
+                    <option value="Completed">Bajarilgan</option>
+                  </select>
+                  <select id="filterCategory">
+                    <option value="All">Barcha toifalar</option>
+                    <option value="Work">Ish</option>
+                    <option value="Study">O'qish</option>
+                    <option value="Personal">Shaxsiy</option>
+                    <option value="Project">Loyiha</option>
+                  </select>
+                  <select id="filterPriority">
+                    <option value="All">Barcha ustuvorliklar</option>
+                    <option value="High">Yuqori</option>
+                    <option value="Medium">O'rta</option>
+                    <option value="Low">Past</option>
+                  </select>
+                </div>
+              </div>
+              <div class="box120" id="taskList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="box106" id="analytics">
+        <div class="box107">
+          <div class="box108">
+            <h2>Jonli statistika</h2>
+            <p>Vazifa qo'shilganda, tahrirlanganda yoki bajarilganda darhol yangilanadigan ko'rsatkichlar.</p>
+          </div>
+          <div class="box121">
+            <div class="box122"><i class="fa-solid fa-list-check"></i><strong id="statTotal">0</strong><span>Jami vazifalar</span></div>
+            <div class="box122"><i class="fa-solid fa-circle-check"></i><strong id="statCompleted">0</strong><span>Bajarilgan</span></div>
+            <div class="box122"><i class="fa-solid fa-fire"></i><strong id="statHigh">0</strong><span>Yuqori ustuvorlik</span></div>
+            <div class="box122"><i class="fa-solid fa-chart-line"></i><strong id="statRate">0%</strong><span>Bajarilish foizi</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="box106" id="matrix">
+        <div class="box107">
+          <div class="box108">
+            <h2>Ustuvorlik kvadrantlari</h2>
+            <p>Shoshilinch ishlarni muntazam tekshiruv va kundalik vazifalardan ajrating.</p>
+          </div>
+          <div class="box123">
+            <div class="box124"><h3>Birinchi navbatda (Yuqori)</h3><p>Muhim bloklovchilar, imtihon muddatlari va haftani oldinga siljituvchi ishlar.</p></div>
+            <div class="box124"><h3>Rejalashtirish (O'rta)</h3><p>Funksiyalarni sayqallash, hujjatlar va tartibli o'qish bloklari.</p></div>
+            <div class="box124"><h3>Guruhlab bajarish (Past)</h3><p>Kundalik tozalash, fayllarni tartiblash va shaxsiy mayda yumushlar.</p></div>
+            <div class="box124"><h3>Tekshiruv va yopish</h3><p>Natijalarni tasdiqlang, eski qaydlarni arxivlang va navbatni ixcham tuting.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="box106" id="features">
+        <div class="box107">
+          <div class="box108">
+            <h2>Asosiy imkoniyatlar</h2>
+            <p>Tezlik, o'qish qulayligi va aniq boshqaruv uchun yaratilgan.</p>
+          </div>
+          <div class="box121">
+            <div class="box124"><strong>01</strong><h3>Tartibli toifalar</h3><p>Ish, o'qish, shaxsiy va loyiha vazifalarini aralashtirmaydi.</p></div>
+            <div class="box124"><strong>02</strong><h3>Joyida tahrirlash</h3><p>Nom, izoh, sana yoki ustuvorlikni ro'yxatni buzmasdan yangilaydi.</p></div>
+            <div class="box124"><strong>03</strong><h3>Murakkab filtrlar</h3><p>Qidiruv, holat, toifa va ustuvorlikni birgalikda qo'llaydi.</p></div>
+            <div class="box124"><strong>04</strong><h3>Mahalliy saqlash</h3><p>Har bir o'zgarish brauzer xotirasida saqlanib qoladi.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="box106" id="workflow">
+        <div class="box107">
+          <div class="box108">
+            <h2>Kunlik marom</h2>
+            <p>Tarqoq qog'ozlar o'rnini bosuvchi to'rt bosqichli tartib.</p>
+          </div>
+          <div class="box121">
+            <div class="box124"><h3>Qayd etish</h3><p>Har bir vazifani aniq fe'l va real muddat bilan yozing.</p></div>
+            <div class="box124"><h3>Baholash</h3><p>Yuqori, o'rta yoki past ustuvorlikni belgilang.</p></div>
+            <div class="box124"><h3>Filtrlash</h3><p>Ortiqcha shovqinni yashirib, faol vazifalarga e'tibor qarating.</p></div>
+            <div class="box124"><h3>Sarhisob</h3><p>Kun oxirida bajarilish foizini tekshiring.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="box106" id="faq">
+        <div class="box107">
+          <div class="box108">
+            <h2>Savol va javoblar</h2>
+            <p>Ma'lumot saqlash, tahrirlash va filtrlar bo'yicha asosiy ma'lumotlar.</p>
+          </div>
+          <div class="box125">
+            <div class="box126"><button type="button" class="box127">Vazifalar qayerda saqlanadi?</button><div class="box128">Barcha vazifalar tashqi serversiz, brauzeringizdagi localStorage ichida saqlanadi.</div></div>
+            <div class="box126"><button type="button" class="box127">Muddat qo'yilgandan keyin vazifani tahrirlash mumkinmi?</button><div class="box128">Ha. Istalgan qatordagi tahrirlash belgisini bosing va ma'lumotlar formaga yuklanadi.</div></div>
+            <div class="box126"><button type="button" class="box127">Filtrlar qanday ishlaydi?</button><div class="box128">Qidiruv matni, holat, toifa va ustuvorlik bir vaqtning o'zida tekshiriladi.</div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="box129">
+      <div class="box107">
+        <div class="box130"><span>Task.akh</span><span>2026 Task.akh. Barcha huquqlar himoyalangan.</span></div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
